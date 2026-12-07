@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiket &amp; Info Kunjungan — Batu Night Spectacular (BNS)</title>
+  <meta name="description" content="Cek harga tiket reguler dan terusan BNS, hitung estimasi biaya, isi formulir reservasi kunjungan, lihat peta lokasi, dan FAQ pengunjung." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">BNS</span>
+        <span>
+          Batu Night Spectacular
+          <span class="brand-sub">Jawa Timur Park Group • Kota Batu</span>
+        </span>
+      </a>
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="wahana.html">Wahana &amp; Atraksi</a></li>
+          <li><a href="fasilitas.html">Pertunjukan &amp; Fasilitas</a></li>
+          <li><a href="tiket.html" class="active">Tiket &amp; Kunjungan</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="#lokasi" class="btn btn--tertiary btn--sm">Peta &amp; Lokasi</a>
+        <a href="#pesan" class="btn btn--primary btn--sm">Pesan Tiket</a>
+        <button id="navToggle" class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer">
+    <a href="index.html">Beranda</a>
+    <a href="wahana.html">Wahana &amp; Atraksi</a>
+    <a href="fasilitas.html">Pertunjukan &amp; Fasilitas</a>
+    <a href="tiket.html" class="active">Tiket &amp; Kunjungan</a>
+    <a href="#pesan" class="btn btn--primary" style="text-align:center;">Pesan Tiket Sekarang</a>
+  </div>
+
+  <main>
+    <section class="section" style="padding-bottom:28px;">
+      <div class="container">
+        <span class="t-eyebrow">TIKET &amp; PERENCANAAN KUNJUNGAN</span>
+        <h1 class="t-display" style="margin-top:8px;">Harga Tiket &amp; Reservasi Online</h1>
+        <p class="t-sub" style="max-width:680px;margin-top:10px;">
+          Hitung estimasi biaya kunjungan keluarga atau rombongan dengan mudah dan lakukan pemesanan jadwal langsung.
+        </p>
+      </div>
+    </section>
+
+    <!-- Booking & Calculator Form -->
+    <section id="pesan" class="section" style="padding-top:12px;">
+      <div class="container grid-2" style="align-items:start;">
+        <div class="form-card">
+          <span class="t-eyebrow">FORMULIR RESERVASI &amp; ESTIMASI</span>
+          <h2 class="t-h2" style="margin:8px 0 6px;">Siapkan Tiket Kunjungan</h2>
+          <p class="t-small" style="margin-bottom:22px;">Lengkapi data pengunjung di bawah. Validasi otomatis aktif saat tombol kirim ditekan.</p>
+
+          <form id="bookingForm" class="form-grid" novalidate>
+            <div class="field">
+              <label for="visitorName">Nama Lengkap *</label>
+              <input id="visitorName" type="text" class="input-control" placeholder="Contoh: Nayla Putri" required />
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="visitorEmail">Email Konfirmasi *</label>
+              <input id="visitorEmail" type="email" class="input-control" placeholder="nama@email.com" required />
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="visitorPhone">Nomor WhatsApp *</label>
+              <input id="visitorPhone" type="tel" class="input-control" placeholder="0812-3456-7890" required />
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="visitDate">Tanggal Kunjungan *</label>
+              <input id="visitDate" type="date" class="input-control" required />
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="ticketType">Pilih Paket Tiket</label>
+              <select id="ticketType" class="input-control">
+                <option value="terusan">Tiket Terusan — 30+ Wahana</option>
+                <option value="reguler">Tiket Reguler — Masuk Area</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="ticketQty">Jumlah Pengunjung</label>
+              <input id="ticketQty" type="number" min="1" max="200" value="2" class="input-control" />
+            </div>
+
+            <div class="field field--full">
+              <label>Hari Kunjungan</label>
+              <div class="radio-row">
+                <label class="check-label">
+                  <input type="radio" name="visitDay" value="weekday" checked />
+                  Weekday (Senin – Kamis)
+                </label>
+                <label class="check-label">
+                  <input type="radio" name="visitDay" value="weekend" />
+                  Weekend / Libur Nasional (Jumat – Minggu)
+                </label>
+              </div>
+            </div>
+
+            <div class="field field--full">
+              <label class="check-label">
+                <input id="vipLampion" type="checkbox" />
+                Tambahkan Paket Foto Lampion Garden VIP (+Rp 25.000 / orang)
+              </label>
+            </div>
+
+            <div class="field field--full">
+              <label for="promoCode">Kode Promo Rombongan (Min. 10 Tiket)</label>
+              <input id="promoCode" type="text" class="input-control" disabled placeholder="Aktif otomatis untuk minimal 10 tiket" />
+            </div>
+
+            <div class="field field--full">
+              <label for="groupNote">Catatan Tambahan (Opsional)</label>
+              <textarea id="groupNote" rows="3" class="input-control" placeholder="Tulis kebutuhan kursi roda, parkir bus rombongan, atau jadwal tiba..."></textarea>
+            </div>
+
+            <div class="field field--full" style="flex-direction:row;align-items:center;justify-content:space-between;background:var(--bns-bg-canvas);padding:16px 20px;border-radius:14px;border:1px solid var(--bns-border-subtle);flex-wrap:wrap;gap:12px;">
+              <div>
+                <div class="t-small">Estimasi Total Pembayaran</div>
+                <div id="totalPrice" class="price-tag" style="font-size:1.65rem;color:var(--bns-primary);">Rp 230.000</div>
+              </div>
+              <button type="submit" class="btn btn--primary btn--lg">Konfirmasi Reservasi</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Location & Info Sidebar -->
+        <div style="display:grid;gap:24px;">
+          <article id="lokasi" class="card card-body">
+            <span class="t-eyebrow">LOKASI &amp; JAM OPERASIONAL</span>
+            <h2 class="t-h2">Batu Night Spectacular</h2>
+            <p class="t-body">
+              <strong>Alamat:</strong> Jl. Hayam Wuruk No. 1, Oro-Oro Ombo, Kec. Batu, Kota Batu, Jawa Timur 65316<br />
+              <strong>Jam Buka:</strong> 15.00 – 23.00 WIB (Setiap Hari)<br />
+              <strong>Telepon Resmi:</strong> (0341) 5025111<br />
+              <strong>WhatsApp Layanan:</strong> +62 811-3115-0077
+            </p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;">
+              <a href="https://maps.google.com/?q=Batu+Night+Spectacular+Kota+Batu" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">Buka Google Maps ↗</a>
+              <a href="https://ticket.jtp.id/" target="_blank" rel="noopener noreferrer" class="btn btn--tertiary">Portal Tiket JTP ↗</a>
+            </div>
+          </article>
+
+          <article id="faq" class="card card-body">
+            <span class="t-eyebrow">PERTANYAAN UMUM</span>
+            <h2 class="t-h2" style="margin-bottom:8px;">FAQ Pengunjung</h2>
+            <div id="faqAccordion" class="accordion"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>© 2026 Batu Night Spectacular — Jawa Timur Park Group.</span>
+        <span>Jam Buka: Setiap Hari 15.00 – 23.00 WIB</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastBox" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

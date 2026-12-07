@@ -1,0 +1,70 @@
+/* ==========================================================================
+   BNS Design System Tokens — Nocturnal Carnival Editorial
+   Synced with Figma Design System (BNS Tokens)
+   ========================================================================== */
+
+:root {
+  /* Color Palette — Backgrounds & Surfaces */
+  --bns-bg-canvas: #090D1A;
+  --bns-bg-surface: #11182B;
+  --bns-bg-surface-alt: #18223D;
+  --bns-bg-glass: rgba(17, 24, 43, 0.82);
+
+  /* Brand & Accents (Lampion & Night Carnival) */
+  --bns-primary: #F59E0B;
+  --bns-primary-hover: #FBBF24;
+  --bns-primary-soft: rgba(245, 158, 11, 0.14);
+  --bns-secondary: #8B5CF6;
+  --bns-secondary-soft: rgba(139, 92, 246, 0.16);
+  --bns-accent: #EC4899;
+  --bns-accent-soft: rgba(236, 72, 153, 0.16);
+
+  /* Typography Colors */
+  --bns-text-primary: #F8FAFC;
+  --bns-text-secondary: #94A3B8;
+  --bns-text-muted: #64748B;
+  --bns-text-on-primary: #090D1A;
+
+  /* Borders */
+  --bns-border-subtle: #263354;
+  --bns-border-strong: #364773;
+  --bns-border-focus: #F59E0B;
+
+  /* Semantic Status */
+  --bns-success: #10B981;
+  --bns-success-soft: rgba(16, 185, 129, 0.15);
+  --bns-warning: #F59E0B;
+  --bns-error: #EF4444;
+  --bns-error-soft: rgba(239, 68, 68, 0.15);
+  --bns-info: #38BDF8;
+  --bns-info-soft: rgba(56, 189, 248, 0.15);
+
+  /* Typography */
+  --bns-font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --bns-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Spacing Scale */
+  --bns-space-xs: 4px;
+  --bns-space-sm: 8px;
+  --bns-space-md: 16px;
+  --bns-space-lg: 24px;
+  --bns-space-xl: 32px;
+  --bns-space-2xl: 48px;
+  --bns-space-3xl: 72px;
+
+  /* Border Radius */
+  --bns-radius-sm: 8px;
+  --bns-radius-md: 12px;
+  --bns-radius-lg: 16px;
+  --bns-radius-xl: 24px;
+  --bns-radius-pill: 999px;
+
+  /* Elevation & Glow */
+  --bns-shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --bns-glow-amber: 0 8px 28px rgba(245, 158, 11, 0.32);
+  --bns-glow-violet: 0 10px 36px rgba(139, 92, 246, 0.25);
+
+  /* Layout */
+  --bns-container: 1248px;
+  --bns-transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}

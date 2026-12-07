@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wahana &amp; Atraksi — Batu Night Spectacular (BNS)</title>
+  <meta name="description" content="Jelajahi wahana ikonik, ekstrem, keluarga, dan uji nyali di Batu Night Spectacular Kota Batu lengkap dengan syarat tinggi badan dan zona." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">BNS</span>
+        <span>
+          Batu Night Spectacular
+          <span class="brand-sub">Jawa Timur Park Group • Kota Batu</span>
+        </span>
+      </a>
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="wahana.html" class="active">Wahana &amp; Atraksi</a></li>
+          <li><a href="fasilitas.html">Pertunjukan &amp; Fasilitas</a></li>
+          <li><a href="tiket.html">Tiket &amp; Kunjungan</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="tiket.html#lokasi" class="btn btn--tertiary btn--sm">Peta &amp; Lokasi</a>
+        <a href="tiket.html#pesan" class="btn btn--primary btn--sm">Pesan Tiket</a>
+        <button id="navToggle" class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer">
+    <a href="index.html">Beranda</a>
+    <a href="wahana.html" class="active">Wahana &amp; Atraksi</a>
+    <a href="fasilitas.html">Pertunjukan &amp; Fasilitas</a>
+    <a href="tiket.html">Tiket &amp; Kunjungan</a>
+    <a href="tiket.html#pesan" class="btn btn--primary" style="text-align:center;">Pesan Tiket Sekarang</a>
+  </div>
+
+  <main>
+    <section class="section" style="padding-bottom:28px;">
+      <div class="container">
+        <span class="t-eyebrow">EKSPLORASI WAHANA BNS</span>
+        <h1 class="t-display" style="margin-top:8px;">Wahana &amp; Atraksi Malam</h1>
+        <p class="t-sub" style="max-width:680px;margin-top:10px;">
+          Saring wahana berdasarkan kategori atau cari nama wahana untuk melihat zona lokasi, durasi, dan syarat tinggi badan sebelum berkunjung.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px;">
+      <div class="container">
+        <div class="toolbar">
+          <div class="chip-group" role="group" aria-label="Filter Kategori Wahana">
+            <button type="button" class="filter-chip active" data-cat="Semua">Semua Kategori</button>
+            <button type="button" class="filter-chip" data-cat="Ikonik">Ikonik</button>
+            <button type="button" class="filter-chip" data-cat="Ekstrem">Ekstrem</button>
+            <button type="button" class="filter-chip" data-cat="Keluarga">Keluarga &amp; Anak</button>
+            <button type="button" class="filter-chip" data-cat="Horor & 4D">Horor &amp; Uji Nyali</button>
+          </div>
+
+          <div style="min-width:280px;flex:0 1 320px;">
+            <label for="rideSearch" class="sr-only">Cari wahana</label>
+            <input id="rideSearch" type="search" class="input-control" placeholder="Cari wahana (cth: Lampion, Aero Test)..." />
+          </div>
+        </div>
+
+        <p id="rideCount" class="t-small" style="margin-bottom:20px;"></p>
+        <div id="ridesGrid" class="grid-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand" style="margin-bottom:14px;">
+            <span class="brand-mark">BNS</span>
+            <span>Batu Night Spectacular</span>
+          </a>
+          <p class="t-small">Jl. Hayam Wuruk No. 1, Oro-Oro Ombo, Kec. Batu, Kota Batu, Jawa Timur 65316 • (0341) 5025111</p>
+        </div>
+        <div class="footer-col">
+          <h4>Jelajahi</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="wahana.html">Wahana &amp; Atraksi</a></li>
+            <li><a href="fasilitas.html">Pertunjukan &amp; Fasilitas</a></li>
+            <li><a href="tiket.html">Tiket &amp; Kunjungan</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Informasi</h4>
+          <ul>
+            <li><a href="tiket.html">Harga Tiket Resmi</a></li>
+            <li><a href="tiket.html#faq">FAQ Pengunjung</a></li>
+            <li><a href="https://www.jtp.id/snk" target="_blank" rel="noopener noreferrer">Syarat &amp; Ketentuan</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kontak</h4>
+          <ul>
+            <li><a href="https://ticket.jtp.id/" target="_blank" rel="noopener noreferrer">Portal Tiket JTP</a></li>
+            <li><a href="https://wa.me/6281131150077" target="_blank" rel="noopener noreferrer">WhatsApp Resmi</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Batu Night Spectacular — Jawa Timur Park Group.</span>
+        <span>Jam Buka: Setiap Hari 15.00 – 23.00 WIB</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="rideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-content">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span id="modalBadge" class="badge"></span>
+          <button id="closeModalBtn" type="button" class="btn btn--tertiary btn--sm">Tutup ✕</button>
+        </div>
+        <h3 id="modalTitle" class="t-h2"></h3>
+        <p id="modalMeta" class="t-small" style="color:var(--bns-primary);font-weight:600;"></p>
+        <p id="modalDesc" class="t-body"></p>
+        <a href="tiket.html#pesan" class="btn btn--primary">Pesan Tiket Untuk Wahana Ini</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

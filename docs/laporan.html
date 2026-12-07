@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Tugas Perancangan Interaksi — Redesign Website BNS</title>
+  <style>
+    @page { size: A4; margin: 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Inter, Arial, sans-serif;
+      color: #0f172a;
+      line-height: 1.6;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      background: #ffffff;
+    }
+    h1 { font-size: 24px; margin-bottom: 4px; color: #090d1a; }
+    h2 { font-size: 18px; margin-top: 28px; padding-bottom: 6px; border-bottom: 2px solid #f59e0b; color: #090d1a; page-break-after: avoid; }
+    h3 { font-size: 15px; margin-top: 16px; color: #1e293b; }
+    p, li { font-size: 13.5px; color: #334155; }
+    .cover {
+      background: #090d1a; color: #f8fafc; padding: 28px; border-radius: 14px; margin-bottom: 24px;
+    }
+    .cover h1 { color: #f8fafc; font-size: 26px; }
+    .cover p { color: #cbd5e1; margin: 4px 0; }
+    .badge { display: inline-block; background: #f59e0b; color: #090d1a; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 12.5px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; page-break-inside: avoid; }
+    .shot-box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; background: #f8fafc; }
+    .shot-box strong { display: block; font-size: 12px; margin-bottom: 8px; color: #0f172a; }
+    .shot-box img { width: 100%; height: auto; border-radius: 6px; border: 1px solid #e2e8f0; }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .swatch { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px; width: 150px; font-size: 11.5px; }
+    .swatch-color { height: 28px; border-radius: 5px; margin-bottom: 6px; border: 1px solid rgba(0,0,0,0.1); }
+    .note { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 10px 14px; font-size: 12.5px; margin: 12px 0; }
+    @media print {
+      body { padding: 0; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print note">
+    <strong>Petunjuk Cetak PDF:</strong> Edit bagian Identitas Mahasiswa di file <code>docs/laporan.html</code> jika diperlukan, lalu tekan <strong>Ctrl + P</strong> dan pilih <strong>Save as PDF</strong> (centang <em>Background graphics</em>).
+  </div>
+
+  <div class="cover">
+    <span class="badge">TUGAS PERANCANGAN INTERAKSI</span>
+    <h1>Evaluasi &amp; Redesign Website Batu Night Spectacular (BNS)</h1>
+    <p>Website Profile &amp; Landing Page Redesign — Jawa Timur Park Group</p>
+    <p style="font-size:12px;color:#94a3b8;margin-top:10px;">URL Original: https://jtp.id/bns/mobile/index.html</p>
+  </div>
+
+  <h2>1. Identitas Mahasiswa</h2>
+  <table>
+    <tr><th style="width:220px;">Nama Mahasiswa</th><td>[Isi Nama Lengkap Anda]</td></tr>
+    <tr><th>NIM</th><td>[Isi NIM Anda]</td></tr>
+    <tr><th>Program Studi / Kelas</th><td>[Isi Prodi / Kelas]</td></tr>
+    <tr><th>Mata Kuliah</th><td>Perancangan Interaksi</td></tr>
+  </table>
+
+  <h2>2. Website Original &amp; Observasi Awal</h2>
+  <ul>
+    <li><strong>URL Website Asli:</strong> <a href="https://jtp.id/bns/mobile/index.html">https://jtp.id/bns/mobile/index.html</a></li>
+    <li><strong>Tujuan &amp; Fungsi Utama:</strong> Memperkenalkan wisata malam Batu Night Spectacular (buka 15.00–23.00 WIB di Kota Batu), menampilkan katalog 30+ wahana, jadwal pertunjukan, fasilitas, berita event, serta mengarahkan pengunjung ke pembelian tiket dan peta lokasi.</li>
+    <li><strong>Target Pengguna:</strong> Keluarga muda &amp; wisatawan luar kota (25–45 tahun), generasi muda/pasangan pencari wahana adrenalin &amp; spot foto Lampion Garden (17–28 tahun), serta koordinator rombongan sekolah/instansi.</li>
+  </ul>
+
+  <h2>3. Analisis Permasalahan UI/UX (8 Temuan Konkret)</h2>
+  <ol>
+    <li><strong>Layout Desktop Rusak:</strong> URL <code>/bns/mobile/index.html</code> pada layar 1440px menjepit kolom <em>Popular Rides</em>, <em>Our Facilities</em>, dan <em>Share Your Funtastic Night</em> hingga kata terpotong vertikal, disertai celah kosong putih ±1500px di bawahnya.</li>
+    <li><strong>Hero Banner Salah Konteks:</strong> Bagian atas desktop &amp; mobile menampilkan poster harga <em>Jawa Timur Park 2 &amp; 3</em> beresolusi raster dengan tag <code>alt="Banner Baloga 1/2/3"</code>, tanpa judul utama atau CTA BNS yang jelas.</li>
+    <li><strong>Tema Visual Kontradiktif:</strong> Dominasi latar putih terang tidak mencerminkan suasana <em>night theme park</em> dan kemilau Lampion Garden.</li>
+    <li><strong>Tombol Menggunakan Gambar PNG:</strong> CTA <code>BUY TICKET NOW</code> dan <code>VIEW MAPS</code> berupa file gambar statis tanpa <em>hover/focus state</em> dan buruk untuk aksesibilitas.</li>
+    <li><strong>Hierarki Semantik &amp; Tipografi Kacau:</strong> Terdapat dua <code>&lt;h1&gt;</code> (<em>POPULAR RIDES</em> &amp; <em>OUR FACILITIES</em>), sementara judul hero justru memakai <code>&lt;h2&gt;</code>.</li>
+    <li><strong>Navigasi &amp; Halaman Sub-Menu Rusak:</strong> Menu <code>WAHANA</code> dan <code>PROFIL</code> memakai <code>href="#"</code>, sedangkan halaman <code>fasilitas-batu-night-spectacular</code> tampil kosong tanpa konten fasilitas.</li>
+    <li><strong>Inkonsistensi Bahasa &amp; Data Usang:</strong> Campuran acak Bahasa Inggris–Indonesia, hak cipta lama <code>© 2022</code>, serta teks template tak disengaja berupa angka <code>"613"</code> di footer.</li>
+    <li><strong>Floating Widget WhatsApp Menutupi Konten Mobile:</strong> Pada layar 390px, bubble sapaan WhatsApp menutupi area video profil.</li>
+  </ol>
+
+  <h2>4. Design Direction (Konsep Redesign)</h2>
+  <p>Mengusung konsep <strong>"Nocturnal Carnival Editorial"</strong>: kanvas malam <em>dark-mode</em> (<code>#090D1A</code>) yang terinspirasi langit malam Kota Batu dan cahaya <em>Lampion Garden</em> (Amber <code>#F59E0B</code>, Violet <code>#8B5CF6</code>, Magenta <code>#EC4899</code>). Struktur informasi ditata ulang dengan 1 <code>&lt;h1&gt;</code> jelas, navigasi 4 menu konsisten berbahasa Indonesia, kartu harga interaktif, serta halaman filter wahana dan kalkulator tiket.</p>
+
+  <h2>5. UI Guide &amp; Design System</h2>
+  <div class="swatch-row">
+    <div class="swatch"><div class="swatch-color" style="background:#090D1A;"></div><strong>Canvas</strong><br>#090D1A</div>
+    <div class="swatch"><div class="swatch-color" style="background:#11182B;"></div><strong>Surface</strong><br>#11182B</div>
+    <div class="swatch"><div class="swatch-color" style="background:#F59E0B;"></div><strong>Primary Amber</strong><br>#F59E0B</div>
+    <div class="swatch"><div class="swatch-color" style="background:#8B5CF6;"></div><strong>Secondary Violet</strong><br>#8B5CF6</div>
+    <div class="swatch"><div class="swatch-color" style="background:#EC4899;"></div><strong>Accent Magenta</strong><br>#EC4899</div>
+    <div class="swatch"><div class="swatch-color" style="background:#10B981;"></div><strong>Success</strong><br>#10B981</div>
+  </div>
+  <p><strong>Tipografi:</strong> <em>Plus Jakarta Sans</em> (Display 56px, H1 40px, H2 32px, H3 22px, Label 14px) &amp; <em>Inter</em> (Body 16px/26px, Small 14px/22px, Caption 12px/16px). Seluruh komponen (Button 4 varian × 5 state, Input Form 5 kontrol × 5 state, Badge, Card, Navbar, Footer) terdokumentasi di Figma.</p>
+
+  <div class="shot-box" style="margin-top:12px;">
+    <strong>Screenshot Figma — UI Guide &amp; Design System (Nocturnal Carnival Editorial System)</strong>
+    <img src="screenshots/figma-ui-guide.png" alt="Figma UI Guide & Design System BNS" />
+  </div>
+
+  <h2>6. Perbandingan Before &amp; After (Desktop &amp; Mobile)</h2>
+  <div class="compare-grid">
+    <div class="shot-box">
+      <strong>BEFORE — Desktop (1440×900)</strong>
+      <img src="screenshots/before-desktop-fold.png" alt="Before Desktop" />
+    </div>
+    <div class="shot-box">
+      <strong>AFTER — Desktop (1440×900)</strong>
+      <img src="screenshots/after-desktop-fold.png" alt="After Desktop" />
+    </div>
+  </div>
+
+  <div class="compare-grid">
+    <div class="shot-box">
+      <strong>BEFORE — Mobile (390×844)</strong>
+      <img src="screenshots/before-mobile-fold.png" alt="Before Mobile" />
+    </div>
+    <div class="shot-box">
+      <strong>AFTER — Mobile (390×844)</strong>
+      <img src="screenshots/after-mobile-fold.png" alt="After Mobile" />
+    </div>
+  </div>
+
+  <h2>7. Halaman Pendukung Implementasi Frontend</h2>
+  <div class="compare-grid">
+    <div class="shot-box">
+      <strong>Halaman Wahana &amp; Atraksi (Filter &amp; Pencarian)</strong>
+      <img src="screenshots/after-wahana-desktop.png" alt="Halaman Wahana" />
+    </div>
+    <div class="shot-box">
+      <strong>Halaman Tiket, Kalkulator &amp; Reservasi</strong>
+      <img src="screenshots/after-tiket-desktop.png" alt="Halaman Tiket" />
+    </div>
+  </div>
+
+  <h2>8. Tautan Deliverable</h2>
+  <table>
+    <tr><th style="width:220px;">Website Original</th><td>https://jtp.id/bns/mobile/index.html</td></tr>
+    <tr><th>Link Figma</th><td><a href="https://www.figma.com/design/g5trAO5sgEsqLxBLp0npcj">https://www.figma.com/design/g5trAO5sgEsqLxBLp0npcj</a></td></tr>
+    <tr><th>Source Code</th><td>[Isi Link GitHub Repository Anda — folder proyek: d:\Redesign_NAYLA]</td></tr>
+    <tr><th>Link Website Deployment</th><td>[Isi URL Netlify / Vercel setelah deploy folder d:\Redesign_NAYLA]</td></tr>
+  </table>
+</body>
+</html>
